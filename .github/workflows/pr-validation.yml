@@ -1,0 +1,56 @@
+# .github/workflows/pr-validation.yml
+# Validates pull requests by running tests and lint checks.
+#
+# Customize the "Build & Test" step for your project's language/framework.
+
+name: PR Validation
+
+on:
+  pull_request:
+    branches: [main, develop]
+
+concurrency:
+  group: pr-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      # ---------------------------------------------------------------
+      # TODO: Replace with your project's setup steps
+      # Examples:
+      #   Node:   actions/setup-node@v4 + npm ci
+      #   Python: actions/setup-python@v5 + pip install -r requirements.txt
+      #   Go:     actions/setup-go@v5
+      #   Java:   actions/setup-java@v4 + gradle/maven
+      # ---------------------------------------------------------------
+      # - name: Setup runtime
+      #   uses: actions/setup-node@v4
+      #   with:
+      #     node-version: '20'
+      #     cache: 'npm'
+
+      # - name: Install dependencies
+      #   run: npm ci
+
+      # ---------------------------------------------------------------
+      # TODO: Replace with your lint / format check commands
+      # ---------------------------------------------------------------
+      # - name: Lint
+      #   run: npm run lint
+
+      # ---------------------------------------------------------------
+      # TODO: Replace with your test commands
+      # ---------------------------------------------------------------
+      # - name: Run tests
+      #   run: npm test
+
+      - name: Placeholder — remove after adding real steps
+        run: echo "Add your build, lint, and test steps above."

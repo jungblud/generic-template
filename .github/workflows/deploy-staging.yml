@@ -1,0 +1,58 @@
+# .github/workflows/deploy-staging.yml
+# Deploys to staging when code is merged to develop.
+#
+# Required GitHub Secrets (add your own):
+#   e.g., DEPLOY_KEY, STAGING_HOST, API_TOKEN, etc.
+#
+# Customize the deploy step for your infrastructure
+# (e.g., SSH, AWS, GCP, Azure, Vercel, Railway, Docker, etc.)
+
+name: Deploy to Staging
+
+on:
+  push:
+    branches: [develop]
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    environment: staging
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+
+      # ---------------------------------------------------------------
+      # TODO: Add your build steps here
+      # ---------------------------------------------------------------
+      # - name: Setup runtime
+      #   uses: actions/setup-node@v4
+      #   with:
+      #     node-version: '20'
+      #     cache: 'npm'
+
+      # - name: Install dependencies
+      #   run: npm ci
+
+      # - name: Build
+      #   run: npm run build
+
+      # ---------------------------------------------------------------
+      # TODO: Add your deploy steps here
+      # Examples:
+      #   - rsync / scp to a server
+      #   - aws s3 sync / aws ecs update-service
+      #   - gcloud run deploy
+      #   - vercel deploy --prod
+      #   - docker build && docker push
+      # ---------------------------------------------------------------
+      # - name: Deploy to Staging
+      #   run: echo "Add your deploy command here"
+
+      - name: Post deployment summary
+        if: success()
+        run: |
+          echo "### Staging Deployment Successful" >> $GITHUB_STEP_SUMMARY
+          echo "**Branch:** ${{ github.ref_name }}" >> $GITHUB_STEP_SUMMARY
+          echo "**Commit:** ${{ github.sha }}" >> $GITHUB_STEP_SUMMARY
+          echo "**Triggered by:** ${{ github.actor }}" >> $GITHUB_STEP_SUMMARY
